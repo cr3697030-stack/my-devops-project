@@ -8,9 +8,7 @@ on:
 
 jobs:
   terraform:
-    name: Terraform Validation
     runs-on: ubuntu-latest
-
     steps:
       - name: Checkout Code
         uses: actions/checkout@v4
@@ -23,6 +21,10 @@ jobs:
         run:  terraform Init
 
       - name:  Terraform Validate
+        run:   terraform validate
+
+      - name:  Terraform Plan
+        run:   terraform plan
         run:   terraform Validate
 
       - name:  Terraform Plan
