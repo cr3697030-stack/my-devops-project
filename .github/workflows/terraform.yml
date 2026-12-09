@@ -1,0 +1,31 @@
+
+         name: Terraform CI
+
+on:
+  push:
+    branches:
+       - main
+  workflow_dispatch:
+
+jobs:
+  terraform:
+    name: Terraform Validation
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout Code
+        uses: actions/checkout@v4
+
+      -  name: Setup Terraform
+         uses:
+hashicorp/setup-terraform@v3
+
+      - name: Terraform Init
+        run:  terraform Init
+
+      - name:  Terraform Validate
+        run:   terraform Validate
+
+      - name:  Terraform Plan
+        run:   terraform plan
+
