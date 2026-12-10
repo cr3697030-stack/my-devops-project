@@ -18,7 +18,7 @@ jobs:
            hashicorp/setup-terraform@v3
 
       - name: Terraform Init
-        run:  terraform init
+        run:  terraform Init
 
       - name:  Terraform Validate
         run:   terraform validate
