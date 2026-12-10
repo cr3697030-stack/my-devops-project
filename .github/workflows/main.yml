@@ -1,12 +1,13 @@
-  name: Terraform CI
-  on:
-   push:
+name: Terraform CI
+
+on:
+  push:
     branches:
       - main
-      workflow_dispatch:
+  workflow_dispatch:
 
-  jobs:
-   terraform:
+jobs:
+  terraform:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout Code
