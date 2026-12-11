@@ -4,7 +4,7 @@ on:
   workflow_dispatch:
 
 jobs:
-  terraform :
+  terraform:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout
@@ -20,10 +20,7 @@ jobs:
         run: terraform validate
 
       - name: Terraform Plan
-        run:  terraform plan -input=false
+        run: terraform plan -input=false
 
-     - name: Terraform Apply
-       run:  terraform apply -auto-approve -input=false
-        
-
-       
+      - name: Terraform Apply
+        run: terraform apply -auto-approve -input=false
