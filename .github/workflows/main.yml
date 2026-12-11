@@ -1,13 +1,16 @@
 name: Terraform CI
 
 on:
+  push:
+    branches:
+      - main
   workflow_dispatch:
 
 jobs:
   terraform:
     runs-on: ubuntu-latest
     steps:
-      - name: Checkout
+      - name: Checkout Code
         uses: actions/checkout@v4
 
       - name: Setup Terraform
@@ -18,9 +21,3 @@ jobs:
 
       - name: Terraform Validate
         run: terraform validate
-
-      - name: Terraform Plan
-        run: terraform plan -input=false
-
-      - name: Terraform Apply
-        run: terraform apply -auto-approve -input=false
